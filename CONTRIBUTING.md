@@ -61,6 +61,11 @@ the game. `make build` writes `Releases/lysaveguard` and `Releases/lysaveguard_0
 and `DATA_PATH` for a local dedicated server. `make clean` removes `bin`, `obj`, and
 `Releases`. Those generated folders stay out of git.
 
+GitLab and GitHub CI run `./ci/build.sh`. That script downloads the official Vintage
+Story 1.22.7 dedicated-server tarball when `VINTAGE_STORY` is unset, then runs
+`make test` and `make build`. A local checkout can still point `VINTAGE_STORY` at an
+existing install.
+
 ## Project layout
 
 | Path | Content |
@@ -69,6 +74,7 @@ and `DATA_PATH` for a local dedicated server. `make clean` removes `bin`, `obj`,
 | `lysaveguard/modinfo.json` | Mod id, version, and server-only flags |
 | `tests/SavePolicyTest/` | Game-free harness |
 | `ZZCakeBuild/` | Official BasicTemplate Cake host |
+| `ci/` | Shared CI scripts used by GitLab and GitHub |
 | `Makefile` | `build`, `test`, `link`, `unlink`, `test-server`, `clean` |
 | `docs/usage.md` | Operator config, commands, and the loss window |
 | `docs/testing.md` | Harness notes and local dedicated-server boots |

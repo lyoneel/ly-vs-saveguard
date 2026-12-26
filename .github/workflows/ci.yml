@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [public, master]
+    tags: ["*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      VS_CACHE_DIR: ${{ github.workspace }}/.cache/vintagestory
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Cache Vintage Story server
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/vintagestory
+          key: vs-server-${{ hashFiles('ci/game-version', 'ci/game-sha256') }}
+
+      - name: Test and build
+        run: ./ci/build.sh
+
+      - name: Upload release zip
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lysaveguard-zip
+          path: Releases/*.zip
+          if-no-files-found: error

@@ -2,6 +2,7 @@
 bin/
 obj/
 Releases/
+.cache/
 
 # Local user files
 *.user

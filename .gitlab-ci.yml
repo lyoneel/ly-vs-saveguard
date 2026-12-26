@@ -1,0 +1,39 @@
+# mcr.microsoft.com/dotnet/sdk:10.0, pinned to the digest of its multi-arch
+# image index so every runner pulls the same toolchain. Update the tag and
+# digest together.
+default:
+  image: mcr.microsoft.com/dotnet/sdk:10.0@sha256:20ea3ff66cb468380b277c332b64cf816a385e44179a11f43fbd9385de4b0f60
+
+variables:
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  VS_CACHE_DIR: "$CI_PROJECT_DIR/.cache/vintagestory"
+
+stages:
+  - build
+
+build:
+  stage: build
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends make tar gzip curl ca-certificates
+  script:
+    - ./ci/build.sh
+  cache:
+    key:
+      files:
+        - ci/game-version
+        - ci/game-sha256
+    paths:
+      - .cache/vintagestory/
+  artifacts:
+    name: "$CI_PROJECT_NAME-$CI_COMMIT_REF_SLUG"
+    paths:
+      - Releases/*.zip
+    expire_in: 1 week
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH == "master"
+    - if: $CI_COMMIT_BRANCH == "public"
+    - if: $CI_COMMIT_TAG

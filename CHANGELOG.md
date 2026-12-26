@@ -8,6 +8,12 @@ The version lives in `lysaveguard/modinfo.json`.
 
 ## [Unreleased]
 
+### Added
+
+- CI on GitLab and GitHub that tests the current tree and builds the mod zip.
+  Shared scripts live in `ci/`. Each forge has its own thin wrapper. The job
+  downloads the official Vintage Story 1.22.7 dedicated-server tarball.
+
 ## [0.2.0] - 2026-12-26
 
 First public release. Everything this mod does is in this version. Earlier private
