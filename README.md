@@ -53,28 +53,6 @@ Ly's Save Guard goes on the dedicated server only. Players do not install it.
 On GitLab, take the release asset named `lysaveguard_<version>.zip`. The source-code
 archives on that page are the repository, and the server cannot load them as a mod.
 
-## Architecture
-
-`SavePolicy` is the decision core. It names no game type. The clock arrives as a function,
-and the log sink is required. New save rules go there so the game-free harness can pin them.
-
-`SaveGuardSystem` is the composition root. It reads the online count on a five-second tick
-and asks the policy what to do. It holds no policy of its own, and it changes no gameplay.
-
-The other production files each own one job:
-
-| File | Job |
-|---|---|
-| `SaveGuardConfig.cs` | Twelve snake_case keys, clamped on load |
-| `AutoSaveKnob.cs` | Capture the boot value, write only on change, restore on shutdown |
-| `SaveRequester.cs` | Ask for one save through `/autosavenow` as a console caller |
-| `SaveGuardCommand.cs` | Chat and console command surface |
-| `RollingSaveStore.cs` | Snapshot the live `.vcdbs` before a write, never rename it |
-
-The two game statics this mod writes are `MagicNum.ServerAutoSave` and
-`MagicNum.UncompressedChunkTTL`. Both stay in memory. Both restore when the mod unloads.
-The mod never calls `MagicNum.Save()`.
-
 ## Save triggers
 
 1. Leave save: when the last player stops being present, the mod asks for one save after
@@ -129,6 +107,28 @@ one refusal line without it. Answers go to the caller's chat group and to `serve
 
 The server console holds every privilege, so a console call is never refused. An operator
 autosave value outranks both `autosave_while_*` flags until `auto` or a restart.
+
+## Architecture
+
+`SavePolicy` is the decision core. It names no game type. The clock arrives as a function,
+and the log sink is required. New save rules go there so the game-free harness can pin them.
+
+`SaveGuardSystem` is the composition root. It reads the online count on a five-second tick
+and asks the policy what to do. It holds no policy of its own, and it changes no gameplay.
+
+The other production files each own one job:
+
+| File | Job |
+|---|---|
+| `SaveGuardConfig.cs` | Twelve snake_case keys, clamped on load |
+| `AutoSaveKnob.cs` | Capture the boot value, write only on change, restore on shutdown |
+| `SaveRequester.cs` | Ask for one save through `/autosavenow` as a console caller |
+| `SaveGuardCommand.cs` | Chat and console command surface |
+| `RollingSaveStore.cs` | Snapshot the live `.vcdbs` before a write, never rename it |
+
+The two game statics this mod writes are `MagicNum.ServerAutoSave` and
+`MagicNum.UncompressedChunkTTL`. Both stay in memory. Both restore when the mod unloads.
+The mod never calls `MagicNum.Save()`.
 
 ## Quick start
 
