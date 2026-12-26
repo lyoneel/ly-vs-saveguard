@@ -37,6 +37,22 @@ If the server dies badly, the world goes back to the last save, including the ti
 already passed. On the default settings that gap can be about a day, so logging off cleanly
 is the safe save point. The operator can tighten the gap whenever they want.
 
+## Install on the server
+
+Ly's Save Guard goes on the dedicated server only. Players do not install it.
+
+1. Open the latest release and download the attached zip. The file name looks like
+   `lysaveguard_<version>.zip`.
+   - GitLab: https://gitlab.com/lyoneel/ly-vs-saveguard/-/releases/permalink/latest
+   - GitHub: https://github.com/lyoneel/ly-vs-saveguard/releases/latest
+2. Copy that zip into the server `Mods` folder, beside `serverconfig.json`. Leave the
+   zip packed.
+3. Restart the server. The first boot writes `<dataPath>/ModConfig/lysaveguard.json`
+   with the default settings.
+
+On GitLab, take the release asset named `lysaveguard_<version>.zip`. The source-code
+archives on that page are the repository, and the server cannot load them as a mod.
+
 ## Architecture
 
 `SavePolicy` is the decision core. It names no game type. The clock arrives as a function,
