@@ -17,7 +17,7 @@ Players in the world notice no change to play. The mod never changes what a save
 or how it is written. Every save it starts is the game's own autosave, reached through the
 built-in `/autosavenow` command.
 
-Version 0.2.0 is a server-only code mod for Vintage Story 1.22.7. The mod id is
+Version 0.2.1 is a server-only code mod for Vintage Story 1.22.7. The mod id is
 `lysaveguard`. Clients do not need it.
 
 ## Features
@@ -125,7 +125,7 @@ To build from source:
 git clone https://gitlab.com/lyoneel/ly-vs-saveguard.git
 cd ly-vs-saveguard
 export VINTAGE_STORY=/path/to/vintagestory      # the game install, for the assembly references
-make build                                     # Releases/lysaveguard and Releases/lysaveguard_0.2.0.zip
+make build                                     # Releases/lysaveguard and Releases/lysaveguard_0.2.1.zip
 make test                                      # the save policy checks: no game, no network
 make link MODS_DIR=/path/to/dataPath/Mods DATA_PATH=/path/to/dataPath
 ```

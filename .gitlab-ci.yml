@@ -11,6 +11,7 @@ variables:
 
 stages:
   - build
+  - release
 
 build:
   stage: build
@@ -36,4 +37,15 @@ build:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
     - if: $CI_COMMIT_BRANCH == "master"
     - if: $CI_COMMIT_BRANCH == "public"
+    - if: $CI_COMMIT_TAG
+
+publish:
+  stage: release
+  needs: [build]
+  before_script:
+    - apt-get update -qq
+    - apt-get install -y -qq --no-install-recommends curl ca-certificates python3
+  script:
+    - ./ci/publish-gitlab.sh
+  rules:
     - if: $CI_COMMIT_TAG

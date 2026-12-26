@@ -3,6 +3,11 @@
 Player-facing release text. Every setting and its cost lives in `docs/usage.md`.
 This is the first public release. Earlier private builds are not published.
 
+## 0.2.1
+
+This patch publishes the downloadable zip. Play and server behaviour are the
+same as 0.2.0.
+
 ## 0.2.0
 
 First public release.

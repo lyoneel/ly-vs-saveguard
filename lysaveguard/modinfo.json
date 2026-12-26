@@ -4,7 +4,7 @@
   "name": "Ly's Save Guard",
   "authors": ["LyoneeL"],
   "description": "Server-side save policy: saves the world when the last player leaves and on a slow idle timer, and holds the vanilla interval autosave off while the server is empty or occupied, so a 24/7 server stops writing the world every five minutes. Optional rolling history is off by default.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "side": "server",
   "requiredOnClient": false,
   "requiredOnServer": true,
