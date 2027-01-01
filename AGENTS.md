@@ -9,6 +9,14 @@ build, test, and official-template updates are described here.
 2. The mod id, the project name and `ly-saveguard.sln` keep the older spelling until an
    id change runs as its own change.
 
+## Version
+
+When this repository is updated, bump `version` in `lysaveguard/modinfo.json` by at
+least the minor number and reset the patch number to 0. `0.2.1` becomes `0.3.0`.
+A major bump is allowed for a major release. A patch-only bump does not satisfy
+this rule. Put the new version first in `docs/release-notes.md`. The release zip
+name follows the new version.
+
 ## Build and verify
 
 1. `make test` first: the game-free harness in `tests/SavePolicyTest` compiles
