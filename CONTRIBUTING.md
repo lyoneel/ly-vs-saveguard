@@ -117,7 +117,7 @@ note in the merge request. The runtime config lives in
 
 ## Git workflow
 
-1. The published default branch is `public`. Create a topic branch from it:
+1. The published default branch is `master`. Create a topic branch from it:
 
 ```bash
 git checkout -b feat/my-change
@@ -126,12 +126,12 @@ git checkout -b feat/my-change
 2. Use conventional commit messages in the form `type: message`. Known types: `feat`,
    `fix`, `docs`, `test`, `refactor`, `chore`, `build`.
 3. Keep each commit focused. One logical change per commit.
-4. Rebase your branch on `public` before you open a merge request.
+4. Rebase your branch on `master` before you open a merge request.
 5. Never rewrite a published branch.
 
 ## Merge request process
 
-1. Push your branch and open a merge request on GitLab against `public`.
+1. Push your branch and open a merge request on GitLab against `master`.
 2. Describe the change, why it is needed, and how you tested it. Include the `make test`
    result. If you ran a boot from `docs/testing.md`, name that boot.
 3. Update documentation in the same change:

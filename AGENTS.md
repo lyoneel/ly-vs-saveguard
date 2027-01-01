@@ -43,7 +43,7 @@ name follows the new version.
    `.github/workflows/ci.yml`. Each forge reads its own wrapper.
    `ci/game-version` pins Vintage Story 1.22.7. When `VINTAGE_STORY` is unset, CI
    downloads the official dedicated-server tarball and checks `ci/game-sha256`.
-   Pipelines run on merge requests, `master`, `public`, and tags.
+   Pipelines run on merge requests, `master`, and tags.
    A tag `v` plus the `modinfo.json` version publishes the zip as a forge release.
 
 ## Two hard rules
